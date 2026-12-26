@@ -1,0 +1,47 @@
+name = "regular-jordan"
+version = "0.1.0"
+defaultTargets = ["RegularJordanCheckpoint"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "curved-dudeney"
+path = "../../../packages/curved-dudeney"
+
+[[lean_lib]]
+name = "CurvedJ3"
+globs = ["CurvedJ3.+"]
+
+[[lean_lib]]
+name = "RegularJordan"
+globs = ["RegularJordan.+"]
+
+[[lean_lib]]
+name = "RegularJordanCheckpoint"
+
+[[lean_lib]]
+name = "audit"
+globs = ["audit.+"]
+
+[[lean_lib]]
+name = "PolygonDissection"
+leanOptions = { warningAsError = false }
+moreLeanArgs = ["-E", "hasSorry"]
+globs = ["PolygonDissection.+"]
+
+[[lean_lib]]
+name = "JordanDissection"
+globs = ["JordanDissection.+"]
+
+[[lean_lib]]
+name = "Physical"
+
+[[lean_lib]]
+name = "PortedPolygonal"
+leanOptions = { warningAsError = false }
+moreLeanArgs = ["-E", "hasSorry"]
+globs = ["PortedPolygonal.+"]
+
+[[lean_lib]]
+name = "PhysicalEdges"

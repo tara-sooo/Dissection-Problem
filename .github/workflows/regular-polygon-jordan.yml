@@ -1,0 +1,63 @@
+name: Regular polygons and Jordan pieces
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/regular-polygon-jordan.yml'
+      - 'packages/curved-dudeney/**'
+      - 'projects/regular-polygon-jordan/lean/**'
+  pull_request:
+    paths:
+      - '.github/workflows/regular-polygon-jordan.yml'
+      - 'packages/curved-dudeney/**'
+      - 'projects/regular-polygon-jordan/lean/**'
+permissions:
+  contents: read
+jobs:
+  theorem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      LEAN_NUM_THREADS: 3
+    defaults:
+      run:
+        working-directory: projects/regular-polygon-jordan/lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare the locked toolchain and Mathlib
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version | grep -F 'version 4.32.2'
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -c 3000 "$RUNNER_TEMP/cache.log"; exit 1; }
+          git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain ../../../packages/curved-dudeney
+      - uses: actions/cache/restore@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          key: regular-jordan-v1-${{ github.sha }}
+          restore-keys: regular-jordan-v1-
+          path: |
+            projects/regular-polygon-jordan/lean/.lake/build
+            packages/curved-dudeney/.lake/build
+            projects/regular-polygon-jordan/lean/.lake/packages/schoenflies-lean/.lake/build
+      - name: Build the theorem and checkpoint
+        run: |
+          set -euo pipefail
+          lake build RegularJordanCheckpoint | tee "$RUNNER_TEMP/build.log" | grep --line-buffered -E '(^[✔✖]|^error:|^Build completed|core_jordan_four|sorryAx)' || { tail -n 100 "$RUNNER_TEMP/build.log"; exit 1; }
+          test -s .lake/build/lib/lean/RegularJordan/CoreJordanFour.olean
+          test -s .lake/build/lib/lean/RegularJordanCheckpoint.olean
+      - name: Check the imported theorem and axiom dependencies
+        run: |
+          python3 tools/verify.py --imports-only
+          lake env python3 tools/audit_port.py
+      - uses: actions/cache/save@0400d5f644dc74513175e3cd8d07132dd4860809
+        if: always() && !cancelled() && github.event_name == 'push'
+        with:
+          key: regular-jordan-v1-${{ github.sha }}
+          path: |
+            projects/regular-polygon-jordan/lean/.lake/build
+            packages/curved-dudeney/.lake/build
+            projects/regular-polygon-jordan/lean/.lake/packages/schoenflies-lean/.lake/build
