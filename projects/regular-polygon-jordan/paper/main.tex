@@ -1,0 +1,1071 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=29mm,headheight=14pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{153A50}
+\definecolor{water}{HTML}{006C70}
+\definecolor{oxide}{HTML}{A04220}
+\hypersetup{colorlinks=true,linkcolor=water,citecolor=water,urlcolor=water,
+ pdftitle={A four-piece lower bound for Jordan dissections of regular polygons},
+ pdfauthor={tara-sooo},pdfsubject={Dissection geometry and Lean formalization}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Jordan dissections of regular polygons}
+\fancyhead[R]{\small tara-sooo}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{1.1em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\slot}{\mathcal S}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\mref}[2]{\href{https://github.com/tara-sooo/Dissection-Problem/blob/cf2959992589371e05d13977f581a4cb5911076d/projects/regular-polygon-jordan/lean/#1.lean}{\code{#2}}}
+\newcommand{\formal}[1]{\par\smallskip\noindent{\small\raggedright\textcolor{ink}{\textsf{\textbf{Formalization.}}} #1\par}\smallskip}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A four-piece lower bound for Jordan\\[4pt]
+dissections of regular polygons\par}
+\vspace{10pt}
+{\large tara-sooo}\par
+\vspace{4pt}
+{\small 27 December 2026}
+\end{center}
+
+\begin{abstract}
+Let two regular polygons have the same positive area and different numbers
+of sides. Any dissection between them into closed Jordan domains uses at
+least four pieces, even if each piece can be reflected independently.
+No smoothness, rectifiability or zero-area assumption is made on the curves.
+We follow straight intervals from the exterior through the two placements and
+cut the material boundary circles along the resulting finite family of
+intervals. An Euler count on the remaining arcs gives a dichotomy.
+In the nonnegative case a parity argument for walks in a graph of rank at
+most one permits a simultaneous polygonal redrawing. In the negative case
+an angle congruence using only straight collars reduces the problem to
+22 multisets of integer counts. A finite obstruction on whole sides completes
+the proof. We present the Lean~4 formalization and an independent short
+enumeration of the last cases.
+\end{abstract}
+
+\section{The problem}
+
+A \emph{Jordan piece} is a simple closed curve in the Euclidean plane together
+with the bounded component of its complement. Its interior is an open disk
+in the topological sense. For closed hosts \(S,T\), a dissection into \(k\)
+pieces consists of Jordan pieces \(D_1,\ldots,D_k\) and plane isometries
+\(f_1,\ldots,f_k\) with
+\begin{equation}\label{eq:cover}
+  \bigcup_i D_i=S,\qquad \bigcup_i f_i(D_i)=T .
+\end{equation}
+In \emph{each} union the interiors are pairwise disjoint. The equalities hold
+as sets, including all boundary points. Each motion may independently preserve or
+reverse orientation.
+
+\begin{theorem}\label{th:main}
+Let \(S\) and \(T\) be closed regular \(m\)- and \(n\)-gons of equal positive
+area, where \(m,n\ge 3\) and \(m\ne n\). Every dissection \eqref{eq:cover}
+has \(k\ge 4\).
+\end{theorem}
+
+In particular the triangle and square still require four pieces when
+arbitrary Jordan cuts and flips are allowed. The classical construction
+of Dudeney supplies the upper bound for this pair \cite{DKU}.
+Theorem~\ref{th:main} is a lower bound across all pairs. It makes no
+assertion that four pieces suffice for a given pair.
+
+\paragraph{Previous work.}
+Demaine, Kamata and Uehara proved optimality for the triangle and square
+with polygonal pieces and orientation-preserving motions, and asked about
+flips and curved cuts \cite{DKU}. The polygonal reflection case was treated
+in \cite{TS}. Ariga \cite{Ariga} established a lower bound of four for
+noncongruent regular polygons with polygonal pieces and connected
+interiors. We use a precise form of this last obstruction, with its Lean
+proof ported to the same toolchain as the present argument.
+
+A different line of work concerns rearrangement into a rectangle.
+Kiss, L\'angi and Pej\'o \cite{KLP} exclude two pieces for \(n\ge5\)
+under a local connectedness condition. Pej\'o \cite{Pejo} obtains linear
+bounds under accessibility and corner hypotheses. Here the targets are
+regular and the pieces are Jordan domains. Corners of a specified angle
+need not be finite in number on the individual pieces. We never
+differentiate a general seam or integrate its length.
+
+\paragraph{Proof strategy.}
+The argument develops the three-piece part of \cite{Audit}.
+A naive polygonal approximation can break the common fit after motion.
+We first isolate finite intervals on which simultaneous agreement is
+forced. The remaining material is organized into components with an
+integer \(\chi\) computed from two finite plane graphs. If every \(\chi\)
+is nonnegative, a rank bound and the \emph{actual points} fixed by certain
+walks give a finite set of cuts for a compatible redrawing.
+A negative component instead forces a small arithmetic problem. We use a
+weak angle congruence in place of a real-valued turning formula, and a
+tree argument over \(\F\) in place of a classification of surfaces.
+The last obstruction in Section~\ref{sec:last} can be verified by a short
+integer enumeration independent of the Lean case analysis.
+
+\paragraph{Reduction to three pieces.}
+We can assume \(m<n\) by inverting the individual motions.
+A homeomorphism from the closed disk onto a Jordan piece exists by
+Jordan--Sch\"onflies. Cutting the parameter disk along a diameter produces
+two Jordan pieces with disjoint interiors and the original closed union.
+Moving both by the original isometry preserves \eqref{eq:cover}.
+Thus one or two pieces would give three. The source is nonempty, so
+zero pieces are impossible. Throughout the proof we assume that there are
+exactly three pieces, and call their indices \emph{owners}.
+
+\formal{The statement is \mref{RegularJordan/JordanReduction}{RegularJordan.CORE_J3}.
+The equivalence \code{core_iff_ordered_three} includes the refinement
+and reversal arguments. A regular \(j\)-gon is the convex hull of
+\(c+u\exp(2\pi i h/j)\), \(0\le h<j\), with \(u\ne0\), in Euclidean coordinates.}
+
+\section{From a physical partition to finite intervals}\label{sec:return}
+
+Use the two tags \(X=S,T\) to distinguish positions even when their
+coordinates agree. Write \(g_{S,i}=\id\) and \(g_{T,i}=f_i\).
+The circle \(\partial D_i\) before placement is the \emph{material circle}
+of \(i\). The boundary of a host will be called its \emph{rim}, and the
+vertices of the regular polygon its \emph{tips}.
+
+\subsection{The four units in one placement}
+
+On the sphere, adjoin the exterior disk of the host to the three pieces.
+A \emph{junction} is a point incident to at least three of these four
+closed disks. Write \(d_X(x)\) for the number incident to \(x\).
+At a junction give \(x\) the charge \(d_X(x)-2\), and give other points zero
+charge. A rim point with \(h\) owners contributes \(h-1\), and an interior
+triple point contributes one.
+
+\begin{lemma}\label{lem:budget}
+In each placement the junctions are finite and the sum of their charges
+is four. The boundaries, subdivided at junctions and tips, form a finite
+embedded graph. Each open edge has two incident disks.
+\end{lemma}
+
+\begin{proof}
+A boundary point of one disk cannot be interior to another, since each
+disk is the closure of its interior. Every boundary point is shared, by
+approaching from the complement and using the finite closed cover.
+For any finite selection of \(s\) junctions join the center of each incident
+disk to each selected point in its own disk chart by radii. This embeds a
+simple bipartite graph with \(4+s\) vertices and at least \(3s\) edges.
+The planar bound gives \(3s\le2(4+s)-4\), hence \(s\le4\).
+
+Off the junctions a neighborhood sees just two disks. Their boundaries
+agree locally there, and the other disk is locally constant along the
+circle. Each circle contains at least two junctions. Otherwise the
+complement of the junctions in that circle is connected and a single
+other circle contains it by closure. An embedded circle cannot be a proper subset of a circle. Thus the two
+circles would coincide and
+the two disks would exhaust the sphere. Marking every incident circle
+at each junction and tip now produces the same open arcs on the two sides
+of each edge.
+
+The graph is connected since the disk intersection graph is connected.
+At a vertex each incident disk contributes one sector with two ends, and
+each incident half-edge is used by two sectors. This gives degree \(d_X(x)\),
+also at a two-disk subdivision point. The sectors can be read in disk
+charts with the shared edge parameters identified, so tangencies do not
+affect the count. The four complementary faces are the four interiors.
+Euler's formula gives \(2E-2V=4\).
+\end{proof}
+
+\begin{remark}\label{rm:area}
+There is an elementary reason not to add the areas of the closed pieces.
+A Jordan curve can have positive planar measure. Instead put weight one on
+each piece interior and one half on its boundary. Away from the finitely
+many junctions and the host rim the sum of these weights equals the
+indicator of the host. Integration and invariance under the individual
+motions therefore give equality of the two host areas for a three-piece
+dissection. We retain the explicit host-area hypothesis in the formal
+statement. This observation is not needed for the Lean proof.
+\end{remark}
+
+\subsection{Selected segments and exterior return}
+
+Mark each rim at its junctions and tips. On each material circle mark
+preimages of all incident junctions and tips from \emph{both} placements. A carrier is a maximal nondegenerate straight subarc of a
+material circle. For every length occurring among carriers that contain
+a mark, retain all carriers of that length, on all three circles.
+Write \(F_i\) for their union on circle \(i\).
+
+Only finitely many segments are retained. Distinct maximal straight arcs
+have disjoint relative interiors, and at most two contain a given point.
+Uniform continuity of a circle parametrization bounds the parameter
+length of an arc of any fixed positive diameter away from zero.
+The placed selected sets cover both rims, since each straight interval
+between consecutive rim marks extends to a carrier containing its ends. At a physical point on an ordinary
+seam, away from that placement's marks, membership in the selected set
+agrees for the two owners. Indeed, overlapping maximal straight arcs
+either coincide, or an end of one lies inside the other. Such an end must
+be a mark of the placement, since at an ordinary point the shorter arc
+would extend. In the second case both arcs therefore contain marks.
+The argument includes endpoints. At a relative interior point of a selected
+carrier, the ordinary partner is again a relative interior point.
+
+Use as states the open selected segments in the two placements, keeping
+the owner and tag. There are two kinds of step. The involution \(C\)
+moves a material point to its other placement. The involution \(I\)
+switches owners at an ordinary interior seam. Extend \(I\) by the identity
+at two types of terminal state.
+\begin{itemize}
+\item an exterior state on an open rim interval, in a set \(E\),
+\item a straight-through occurrence at an interior triple point, in a set \(B\).
+\end{itemize}
+A straight boundary through a point of a Jordan disk occupies one local
+half-disk on its inside. At a tip this cannot fit, and at a rim junction
+it would exclude every other owner. At a triple point at most one owner
+can have such a straight-through occurrence. Thus \(B\) is finite.
+The map \(I C\) is injective. In length coordinates, on each open chart
+where the arrival is ordinary or exterior, it is an interval isometry.
+
+\begin{lemma}[Exact return]\label{lem:return}
+Subdivide the two rims at their marks and finitely many additional points.
+The resulting open intervals are paired without fixed intervals. Within
+each pair one finite itinerary identifies the entire intervals by an
+isometry. This identification extends to their endpoints. The additional
+points inject into the tagged interior triple points.
+\end{lemma}
+
+\begin{proof}
+In the graph of \(C\)- and nontrivial \(I\)-edges the terminal states have
+degree one and ordinary states degree two. A path starting in \(E\)
+alternates steps, beginning with \(C\). An exterior start that reaches
+\(B\) before its first return is determined by that terminal state, by
+reversal. Cut at all such starts. The preceding half-disk observation gives
+the injection.
+
+Let \(J\) be a remaining open interval. Until it returns, every iterate
+of \(J\) is an interval congruent to it. Indeed, no point in the current
+image can have a singular next arrival. The disjoint open charts for the
+next step cover the image, so connectedness puts it in a single chart.
+All starts therefore return together or all continue. If they continued
+forever, the positive-length images would be pairwise disjoint by
+injectivity and absence of an earlier return. They cannot fit in the
+finite collection of bounded state intervals. This proves return
+\emph{on the entire interval}.
+
+The reverse itinerary gives the inverse first return. Applying the same
+argument to the destination interval shows that the image fills it.
+A nonbacktracking path from a degree-one vertex cannot return to it
+in a graph of maximum degree two. A self-pairing of a
+bounded open interval would have a fixed point, so the intervals are
+distinct. Each step is an isometry on its chart and agrees up to the ends
+by continuity. No choice of a seam partner at a singular end is needed.
+\end{proof}
+
+\formal{The budget is proved from two successive crosscuts in
+\mref{CurvedJ3/Physical}{both_resources}. For the exact interval argument see
+\mref{CurvedJ3/ExteriorReturn}{uniform_first_return} and
+\code{component_pairing}. The placement data are constructed by
+\mref{RegularJordan/ActualCapRegular}{regular_caps_exist}.}
+
+\section{Two horizontal graphs and a vertical graph}\label{sec:graphs}
+
+Call one pair of rim intervals together with its itinerary a \emph{band}.
+Its two rim intervals, called \emph{ports}, can lie on the same rim.
+For each transfer \(C\) in its itinerary, record the closed interval
+traversed on the corresponding material circle. Count the reversed
+itinerary only once. The open records are disjoint on each circle.
+Indeed an interior material point specifies a transfer edge and hence its
+unique exterior-to-exterior path, up to reversal. An endpoint of one
+record cannot lie in the interior of a different one, since the adjacent
+open arcs would then overlap.
+
+In a common length parameter for each band choose a nontrivial closed
+middle interval strictly inside it. Remove the \emph{open} middle of each
+record. The parts left on a material circle are disjoint closed arcs,
+called \emph{slots}. A circle with no record gives one whole-circle slot.
+Every record has a short straight piece left at each end, called a
+\emph{wing}. The direction at a trim point will always refer to this
+straight segment.
+On a rim, the closed arcs between consecutive deleted open middles are
+\emph{gaps}. Each gap contains one refined rim vertex, either a tip or a
+point in the relative interior of a side. Call the latter a flat vertex.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.98cm,y=0.89cm,font=\small]
+\draw[ink,line width=1.2pt] (0,0)--(6,0)--(10.7,1.5);
+\draw[oxide,line width=3pt] (1.0,0)--(3.5,0) (7.41,.45)--(9.29,1.05);
+\draw[water,line width=2pt] (3.5,0)--(6,0)--(7.41,.45);
+\foreach \x/\y in {1/0,3.5/0,7.41/.45,9.29/1.05}
+ \draw[draw=ink,fill=white,thick] (\x,\y) circle (2.1pt);
+\fill[ink] (6,0) circle (2.5pt);
+\node[above=4pt,oxide] at (2.25,0) {deleted middle};
+\node[above=5pt,water] at (5.45,0.14) {one gap};
+\draw[ink,thin,->] (6.6,-.53) -- (6.07,-.07);
+\node[below,ink] at (6.8,-.47) {original tip};
+\draw[ink,thin,->] (3.05,-.57)--(3.42,-.09);
+\node[below,ink] at (2.9,-.52) {trim point};
+\node[above=4pt,oxide,rotate=17.7] at (8.35,.75) {deleted middle};
+\end{tikzpicture}
+\caption{A rim close to a tip. The gap contains portions of two ports.
+The lengths used later are the lengths of the \emph{full} ports.}
+\label{fig:gap}
+\end{figure}
+
+Group the slots by the equivalence relation generated by intersection in
+either placement. Let \(P\) denote one such class. Its horizontal graph
+\(G_X\) is the union of the slots in \(P\) drawn in placement \(X\).
+A shared arc is a single physical edge. Lemma~\ref{lem:budget} and finite
+subdivision at trim points give a finite graph. The vertical multigraph
+\(\G\) has one vertex for each connected component of either horizontal
+graph, with the tags kept distinct. Each slot gives an edge from its
+source component to its target component, labelled by its owner. Thus
+\(\G\) is connected. A horizontal path in this construction records
+incidence only. It does not assert that one may transport a material
+point freely along an arc.
+
+Let \(R\) count the arc slots of \(P\) and \(U\) its whole circles.
+Let \(g_X\) count its rim gaps and \(p_X\) its junction charge.
+With \(\chi(G)=|V(G)|-|E(G)|\), define
+\begin{equation}\label{eq:chi}
+ \chi(P)=\chi(G_S)+\chi(G_T)-R .
+\end{equation}
+This integer will suffice without constructing a surface.
+
+\begin{lemma}\label{lem:count}
+For each class \(P\),
+\begin{align}
+ 2\chi(G_X)-R &= g_X-p_X, \label{eq:level}\\
+ 2\chi(P)&=g_S+g_T-p_S-p_T. \label{eq:euler}
+\end{align}
+Every class has a rim gap. Its number \(w\) of flat vertices on both
+rims satisfies \(w\le p_S+p_T\).
+\end{lemma}
+
+\begin{proof}
+At an interior trim point the two owners of the seam are trimmed
+together along the same parameter, giving one physical leaf and two
+material ends. At a rim trim there is just one end and one leaf.
+If \(i_X\) is the number of interior trims then
+\(2R=2i_X+2g_X\). All old junctions remain, since deleted open middles
+avoid them. At every other old vertex the degree is two.
+Summing \(2-\deg\) gives \(2\chi(G_X)=i_X+2g_X-p_X\).
+This proves \eqref{eq:level}, and addition gives \eqref{eq:euler}.
+
+At least two owners carry ports on each rim. Otherwise one closed disk
+would contain the entire rim. Its bounded filling would be the whole
+host, leaving no room for the others. In particular at most one owner
+has a whole-circle slot. Such a circle meets another owner at a junction
+where all incident slots survive. Thus each class contains an arc slot.
+Follow one of its ends along the side of its band, using the same trim
+parameter up to a rim. Each move stays in the class, giving the required
+gap.
+
+An old flat vertex uses at least one unit of rim charge. An added cut
+uses a distinct interior triple point by Lemma~\ref{lem:return}. The
+singular itinerary runs along the closed ends of records, outside all
+deleted middles. The triple point therefore belongs to the same class
+as the cut. This proves the local bound on \(w\).
+\end{proof}
+
+Let \(\rho_X\) be the sum of the cycle ranks of the connected components
+of \(G_X\), and let \(\rho\) be the cycle rank of \(\G\). Counting the
+\(R+U\) vertical edges yields
+\begin{equation}\label{eq:rank}
+ \rho=1-\chi(P)+U-\rho_S-\rho_T.
+\end{equation}
+We have \(U\le1\). When \(U=1\) each horizontal graph contains a circle
+and hence has rank at least one. Consequently \(\chi(P)\le1\), and
+\begin{align*}
+ \chi(P)\ge0 &\ \Longrightarrow\ \rho\le1
+       \quad\text{and }\rho=0\text{ if }U=1,\\
+ \chi(P)=1 &\ \Longrightarrow\ U=0,\quad
+       \rho=\rho_S=\rho_T=0 .
+\end{align*}
+In the second line the vertical graph is a tree and the horizontal
+graphs are forests.
+
+\formal{See \mref{RegularJordan/ActualHorizontalLedger}{local_ledger_euler},
+\code{flat_bound}, and \mref{RegularJordan/ActualHorizontalBound}{incidence_bound}
+and \code{forest_of_euler_one}. The rank calculation retains whole circles
+without manufacturing endpoints.}
+
+\section{Why some class must be negative}\label{sec:nonneg}
+
+The obstruction we import from the polygonal problem is the following
+special case of the regular-hull theorem in the development of
+\cite{Ariga}. Three pieces with preconnected interiors and frontiers
+covered by finitely many line segments cannot give the two different
+regular hosts. We will produce such a dissection if all classes have
+nonnegative \(\chi\). The key issue is finiteness of the subdivisions
+\emph{after} enforcing both sets of seam identifications.
+
+\subsection{Walks with actual closing points}
+
+A forward traversal of a vertical edge labelled \(i\) acts on the
+plane by \(f_i\), a backward traversal by \(f_i^{-1}\). In a walk evaluated
+at a given initial coordinate, a traversal uses the pair \((i,z)\)
+where \(z\) is the coordinate at the source end of that traversal,
+regardless of its direction. We call this pair a \emph{material point}.
+
+\begin{lemma}[Rank-one alternative]\label{lem:rankone}
+Let a connected finite multigraph with edges from one level to another
+have cycle rank at most one and the above motion labels. Suppose finitely
+many closed walks are given, each with a starting coordinate fixed by its
+motion. Suppose every graph edge is traversed an even number of times
+in total. Then at least one of the following holds.
+\begin{enumerate}
+\item For any two graph vertices and any initial coordinate, the possible
+final coordinates of walks between these vertices form a finite set.
+\item Every material point is used an even number of times in total by
+the given walks.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+An immediate reversal has identity motion and contributes twice at the
+same material point. Choose a spanning tree and transport coordinates
+along it from a root, so the tree edges in these frames act as identities.
+There is at most one remaining edge. If there is none, or if the motion
+\(h\) across it has finite order, the first conclusion follows.
+
+Otherwise the possible motions in the frames are powers of \(h\). A
+closed walk of exponent zero reduces to the empty word by immediate
+reversals, since the fundamental group of the graph is cyclic, with
+exponent given by signed use of the remaining edge. For a nonzero
+exponent, the initial point in the root frame is periodic under \(h\).
+An infinite-order Euclidean plane isometry with a periodic point must
+be an irrational rotation about that point. Indeed the barycenter of the
+finite orbit is fixed, and the orthogonal part of an infinite-order
+isometry fixing a point can be neither a reflection nor a finite-order
+rotation. The center is the only periodic point.
+
+Consequently all nonzero-exponent walks run at this same center in the
+tree frames. At any particular graph edge, all their traversals use the
+same material point in the original coordinates. The zero-exponent walks
+already have even counts at each point and on each edge. The assumed
+edge parity gives the second conclusion.
+\end{proof}
+
+For the application we construct the closing walks rather than prescribe
+them. Each port has two ends, one in each adjacent gap. An end is
+matched to the corresponding end of the paired port by the side of the
+band. At a gap the two incident ends are joined. The resulting finite
+degree-two system decomposes into circuits. Take one traversal of each
+circuit in \(P\).
+
+\begin{lemma}\label{lem:fibers}
+These traversals give closed walks of \(\G\) with actual closing
+coordinates. Each arc slot is used twice, each whole circle zero times.
+The material points counted are precisely the two full record ends
+adjacent to each arc slot, with multiplicity.
+\end{lemma}
+
+\begin{proof}
+Travel along a side of a band using the endpoint of the \emph{full}
+parameter interval. Each transfer is an edge of the slot containing its
+wing. Consecutive transfers meet physically at that level, by continuity
+of the seam identity on the closed records. At a gap the two full
+endpoints meet at its unique refined vertex. Thus the vertical steps
+compose at actual coordinates, including at the closing vertex.
+The two ends of each arc slot correspond bijectively to the incident
+record sides. Each side of every band occurs exactly once in the circuit
+decomposition. This gives the two counts simultaneously.
+\end{proof}
+
+\begin{proposition}\label{prop:saturate}
+If every class has \(\chi(P)\ge0\), there is a finite family of material
+points outside the \(F_i\) containing all marks there and closed under
+physical contact outside the \(F_i\) in both placements.
+\end{proposition}
+
+\begin{proof}
+Start at any material mark outside \(F_i\). Moving it to its other
+placement and switching to a different owner at a coincident position
+never leaves its class when we restrict to points outside the selected
+sets. Such a contact path projects to a walk of \(\G\) with the given
+actual coordinate. By \eqref{eq:rank} the vertical graph has rank at most
+one. If the selected class has a whole circle, it is a tree.
+
+In the remaining case apply Lemmas~\ref{lem:rankone} and \ref{lem:fibers}.
+The second alternative would force the two wings of each arc slot to
+meet. Indeed a full record endpoint belongs to only one slot on that
+material circle, so its even count requires the opposite wing of the
+same slot to end there. The union of the wings is then a connected
+subset of the slot containing its two ends, hence the entire slot.
+Both wings belong to \(F_i\). This contradicts our starting point.
+
+We are left with finitely many attainable coordinates at each of finitely
+many graph vertices. The owner and tag determine the material preimage of
+each coordinate. Take the union over the finitely many initial marks.
+\end{proof}
+
+\formal{The plane-isometry lemma is
+\mref{RegularJordan/PlaneTrace}{finite_or_even_on_plane}. The actual count
+and its use are in \mref{RegularJordan/MaterialBandCounts}{actual_fibers},
+\mref{RegularJordan/ActualWingCover}{even_covers} and
+\mref{RegularJordan/ActualFiniteSeed}{finite_seed}.}
+
+\subsection{Redrawing both placements at once}\label{sec:redraw}
+
+\begin{lemma}\label{lem:redraw}
+The finiteness conclusion of Proposition~\ref{prop:saturate} permits a
+polygonal dissection of the same hosts with the same individual motions.
+\end{lemma}
+
+\begin{proof}
+Here are the geometric details of the simultaneous replacement.
+
+\emph{Which arcs are paired.}
+Freeze the selected straight sets. On each material circle cut their
+complement at the finite saturated set. If there are no selected segments
+on a circle, it has at least two marks, so the cut arcs are still proper.
+Every remaining open arc avoids the marks of both placements. In each
+placement it has an ordinary partner throughout. That partner is a
+\emph{whole} open arc. An internal subdivision by a mark, a selected
+segment or a saturated point would transfer back by ordinary matching or
+by the definition of saturation. The endpoint version of selected-set
+invariance rules out a break at a carrier end. Thus closures match too.
+Subdivide the frozen segments in each physical drawing at their endpoints,
+at marks and at endpoints of the other arcs, identifying coincident
+physical edges. This last subdivision need not propagate along already
+straight material.
+
+\emph{Symmetries.}
+On the finite set of physical arcs impose all identifications induced by
+the motions and seam matches. Choose an interior marker on each arc
+equivariantly. For a straight segment take its midpoint. A symmetry of
+a nonlinear arc fixing both endpoints is the identity. The only other
+plane isometry fixing them is reflection in their line, which induces an
+increasing involution of the interval and hence fixes the arc pointwise.
+A symmetry exchanging the endpoints, if present, is unique and fixes a
+unique interior point of the arc. Use it as marker, or transport any
+chosen interior point if there is no such symmetry. Splitting at the
+markers distinguishes old from new endpoints. A nonlinear half-arc
+therefore has a unique transport to each occurrence respecting these
+distinctions. Straight half-arcs stay fixed.
+
+\emph{Protecting the faces.}
+For each open physical edge and each owner not incident to it, its marker
+lies outside the old closed piece of that owner. Join the marker through
+that exterior to a point outside the host. Such a compact path exists
+because the exterior of a Jordan disk is connected, open and unbounded.
+Require the new boundary of that owner to avoid the path. This gives
+only finitely many open neighborhood constraints on the old edges, in
+both placements. Keep each marker fixed.
+
+\emph{Drawing the arcs.}
+Take the same sufficiently small radius about every vertex of the
+subdivided drawings. The disks in each drawing are disjoint and miss
+nonincident arcs. Trim a half-arc at its last exit from the first disk
+and first entry into the last disk. Compactness and injectivity allow
+the radius to be chosen so that every discarded tail stays in an
+arbitrarily small prescribed neighborhood of its endpoint, even if the
+arc re-enters a disk many times. Replace the tails by radii. Distinct
+germs have distinct cut points, so their radii only meet at the center.
+
+The remaining compact middle arcs are pairwise disjoint in each drawing.
+Choose disjoint open tubes for them there. For each nonlinear representative
+intersect the inverse images of all its permitted tubes and constraints.
+The result is still open about the middle arc, with common endpoint disks
+under all transports. A polygonal connector exists in this neighborhood,
+outside the two closed disks except at its ends. To see this, use small
+balls at the cut points in which the complement of the corresponding
+closed disk is a connected crescent. Short outward segments enter these
+crescents. Their ends lie in the same open component as the intervening
+arc, so can be joined by a polygonal path. Subdivide its finitely many
+segments at crossings and overlaps and take a simple path in the
+resulting graph. For an internal edge the open middle can be constrained
+to the host interior, and the radial portions stay in the host by
+convexity. Transport one connector to every occurrence. These choices
+preserve all physical incidences, including those of the fixed rim,
+without requiring distinct tangents.
+
+\emph{Exact coverage.}
+The new owner cycles are simple because the finite physical graphs
+remain embedded with the same incidence. Fill each cycle on its bounded
+side. The fills lie in the host, and congruence of the cycles under the
+specified motions implies congruence of their fills. No open physical
+edge lies inside a fill. An incident edge is on the cycle, and a
+nonincident edge is disjoint from the cycle and has its protected path
+to the exterior. Taking closures excludes the entire graph from every
+fill interior. The interiors are therefore components of the graph
+complement. They are distinct since the old cycles were distinct and
+edge incidences were preserved.
+
+Delete the finite vertex set, including all bends, from the open host.
+The result is connected. The union of the closed fills is relatively
+closed there and is also relatively open. Indeed, at an interior edge
+the two incident fills have disjoint interiors, hence occupy opposite
+local half-disks. The union is nonempty there, so it covers the punctured
+open host. Closure gives the entire closed host. The same argument
+applies in both placements.
+\end{proof}
+
+The redrawing contradicts the polygonal obstruction. We have proved
+\begin{equation}\label{eq:neg}
+                   \text{some class }P\text{ has }\chi(P)<0 .
+\end{equation}
+No equality of areas has been used so far.
+
+\formal{The redrawing uses
+\mref{RegularJordan/PolyGuardedEdges}{guarded_redraw} and
+\mref{RegularJordan/PolyOneHost}{exact_one_host_of_undirected_drawing}.
+The interface \mref{JordanDissection/PolygonalTerminal}{no_three_on_coords}
+uses the ported \code{RegularHull.no_three_of_preconnected}. The
+result of this section is \mref{RegularJordan/ActualObstruction}{must_have_negative}.}
+
+\section{An angle congruence and a finite list}\label{sec:angles}
+
+For one class write \(r,v\) for its numbers of original tips on \(S,T\),
+\(p,q\) for \(p_S,p_T\), and \(w\) for its number of flat vertices. Put
+\(s=p+q\) and \(b=r+v+w\). By Lemmas~\ref{lem:budget} and \ref{lem:count},
+\begin{equation}\label{eq:total}
+  \sum r=m,\quad\sum v=n,\quad\sum p=\sum q=4,\quad
+  2\chi=b-s,\quad 0<b\le s+2,\quad w\le s .
+\end{equation}
+
+\begin{lemma}[Collar congruence]\label{lem:angle}
+For each class,
+\begin{equation}\label{eq:angle}
+ d=2\left(\frac r m-\frac v n\right)\in\Z,
+ \qquad d\equiv s\pmod 2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Read each material boundary in its positive direction in its current
+placement. On each arc slot read only the forward unit vectors on its
+two short straight end collars. Take the angle from the initial vector
+to the final vector in \(\R/2\pi\Z\). A direct isometry preserves it.
+An indirect isometry \(f\) with linear part \(A\) carries the vector pair
+\((u,v')\) to \((-Av',-Au)\) in positive order. Reversal cancels the sign
+change of the angle, so the slot contributions agree on the two levels.
+
+In a sum of these angles we can permute the initial and final vectors
+independently, since a term is the difference of arguments modulo \(2\pi\).
+Group them at the interior trims and at the two ends of each rim gap.
+At an interior trim two owners run in opposite directions along the
+same ordinary straight interval. One slot enters and the other leaves,
+giving \(\pi\). At an exterior trim the forward direction agrees with
+that of the positively oriented rim. The two ends of a gap therefore
+give zero or the exterior angle at its unique tip. These local sign
+statements follow by taking the occupied half-disk to the left of a
+positive straight traversal. They say nothing about a tangent at the
+refined vertex itself. Comparing the sums gives
+\[
+   i_S\pi+2\pi r/m \equiv i_T\pi+2\pi v/n \pmod{2\pi}.
+\]
+Since \(i_X=R-g_X\), equation~\eqref{eq:level} gives
+\(i_X\equiv p_X\pmod 2\). This proves both assertions.
+\end{proof}
+
+No signed equality between \(d\) and the \emph{actual} difference
+\(q-p\) is required. In particular this calculation avoids choosing a real
+lift of the turning of a Jordan arc.
+
+\begin{lemma}\label{lem:twentytwo}
+If some class is negative, then \(m+n\le22\).
+\end{lemma}
+\begin{proof}
+Give a row the credit \(e=r\,{\bf1}_{m=4}+v\,{\bf1}_{n=4}\).
+For a row with \(b>s\) there must be a tip since \(w\le s\).
+A single tip is impossible by \eqref{eq:angle}. Two tips, one on each
+rim, would give \(0<d<1\). Two on the same rim require its side count
+to divide four, so that rim is a square. In all cases with \(b>s\)
+we have \(2(r+v)+e\ge6\). As \(b-s\) is even and at most two, we obtain
+for every row
+\[
+   3b+6\,{\bf1}_{b<s} \ \le\ 3s+2(r+v)+e .
+\]
+Summing and writing \(W=\sum w\), \(N_-=\#\{P:\chi(P)<0\}\), we get
+\[
+       m+n+3W+6N_-\le24+\sum e\le28 .
+\]
+Now \(N_-\ge1\).
+\end{proof}
+
+\subsection{Enumeration with four integers per class}
+
+We give a reproducible finite argument. A row stored by the companion
+enumeration is \((r,v,w,s)\). For each \(3\le m<n\) with \(m+n\le22\),
+generate the rows by
+\begin{align*}
+ &0\le r\le m,\quad 0\le v\le n,\quad
+       d=\frac{2(rn-vm)}{mn}\in\Z,\\
+ &|d|\le s\le8,\quad s\equiv d\pmod2,\quad
+       0\le w\le s+2-r-v,\\
+ &0< b,\quad b\equiv s\pmod2,\quad
+       r+v=0\ \Longrightarrow\ b\le s .
+\end{align*}
+The lower bound \(s\ge|d|\) follows from \(|d|\le2\) and parity unless
+\(s=0\). In that case \(r+v\le2\), so neither \(d=2\) nor \(d=-2\) is
+possible. We weakened \(w\le s\) to its tip-free consequence in the last
+line. This is sufficient for the enumeration.
+
+Choose one negative row. Subtract its \((r,v,s)\) from \((m,n,8)\), then
+subtract further rows in nondecreasing index order as long as the residual
+triple stays nonnegative. Output when the triple is zero, keeping only
+distinct multisets. Every row has \(r+v+s>0\), so this terminates.
+Every possible list is included by distinguishing one of its negative
+rows and then sorting the other rows.
+
+\begin{proposition}\label{prop:tables}
+The only pairs giving nonempty output are \((3,4),(3,6),(4,6)\).
+Their respective numbers of multisets are \(9,7,6\). Each multiset has
+one row of \(\chi=-1\), with all others of \(\chi=1\).
+\end{proposition}
+\begin{proof}
+The finite loops just specified are \code{lists} in the accompanying
+\code{check.py}. They give the list counts in
+Table~\ref{tab:enumeration}. The sign test is performed for every list.
+For example the list
+\[
+  (0,0,2,4),\quad (0,2,1,1),\quad (0,2,1,1),\quad (3,0,1,2)
+\]
+occurs for \((3,4)\). Its two identical rows refer to \emph{different}
+classes. The classification is also proved by the Lean computation
+described below.
+\end{proof}
+
+\formal{The local reading is \mref{RegularJordan/ActualLocalAngle}{weak_angle}.
+The Lean arithmetic uses the virtual columns
+\(p'=(s-d)/2,\ q'=(s+d)/2\). Both are nonnegative integers, each column
+sums to four because \(\sum d=0\), and \(q'-p'=d\).
+Only \((r,v,w,s)\) is subsequently retained. See
+\mref{CurvedJ3/WeakLedger}{weak_to_virtual} and
+\mref{CurvedJ3/WeakClassification}{weak_negative_classification}.
+The theorem \mref{RegularJordan/OrderedReduction}{four_outside_exceptional}
+already excludes all other pairs without using host areas.}
+
+\section{Colour constraints on the two rims}\label{sec:colour}
+
+Give each gap the colour of its class \(P\). This is well defined.
+Along a gap the rim owners can change only at the one refined vertex,
+where the corresponding slots meet. A port has two end colours, read
+from its two adjacent gaps. The paired port has the same \emph{unordered}
+pair of colours, with repetitions allowed. Indeed the corresponding ends
+are joined by following a common trim parameter along the band. Call
+each such relation between two gaps a \emph{link}. It is immaterial
+whether the order is reversed.
+
+Call a band \emph{crossing} if its ports belong to different rims, and
+a colour \emph{mixed} if it occurs on both rims.
+
+\begin{lemma}\label{lem:colour}
+There is a mixed colour. If there is no crossing band, no colour with
+\(\chi=1\) is mixed.
+\end{lemma}
+\begin{proof}
+A crossing band supplies a mixed colour by either link. Suppose there
+is none. Each band then has a home rim. Each rim has at least two
+owners of ports, as in Lemma~\ref{lem:count}, and there are only three
+owners, so one material circle carries ports of both rims. Label its
+records by the home rims of their bands. In cyclic order two consecutive
+records have different labels. The slot between them connects to both
+rims along the respective band sides.
+
+For the second assertion we show that any two gaps of a class of
+\(\chi=1\) can be joined by links. By \eqref{eq:rank} there are no whole
+circles, the vertical graph is a tree and the horizontal graphs are
+forests. Give the gaps values in \(\F\) constant across every link.
+Propagate the values to the two ends of each slot along the sides of
+its incident bands. A slot end gets the same value in both placements.
+At each interior trim the two ends agree. At an exterior trim the end
+agrees with the adjacent gap.
+
+Give a vertical edge the sum of the two values of its slot ends.
+At any vertical vertex this sum over all incident edges vanishes.
+Indeed interior trims pair the ends there, and each rim gap pairs two
+exterior ends there. In a finite tree such edge weights vanish, by
+removing leaves. Each slot now has one value.
+
+In either horizontal forest sum the edge chains of all slots and all
+rim gaps, each multiplied by its value over \(\F\). The boundary is
+zero by the same cancellations at trims. A forest has no nonzero cycle,
+so every subedge has coefficient zero. Every subedge belongs to two
+arcs, either two slots or a slot and a gap. The two values agree.
+This agreement extends to every contact point. At an untrimmed vertex
+one goes around the incident disk sectors, including the exterior sector
+at a rim point. Consecutive sectors use a common edge germ, and each
+sector uses just one slot or gap there. At a trim there is only one
+remaining edge germ. Thus slots meeting in either drawing have the
+same value. Connectedness in the definition of \(P\) forces all its
+gap values to agree.
+
+Apply this result to the indicator of the gaps reachable from one
+fixed gap by links. All gaps of the class are reachable. Without
+crossing bands the links never change rims, proving the claim.
+\end{proof}
+
+\formal{See \mref{RegularJordan/ActualCapNoCross}{bridge_from_dissection}
+and \mref{RegularJordan/ActualHorizontalOneBoundary}{one_boundary_of_euler}.
+The latter proves the stronger connectivity by links used in the proof.}
+
+\section{A finite obstruction on whole sides}\label{sec:last}
+
+We finish by an independent enumeration that needs only
+Lemma~\ref{lem:colour}, the end colours and the full port lengths.
+In particular, we can forget the interior of each band.
+
+\subsection{From lists to matched intervals}
+
+Run the following loops for each multiset of Proposition~\ref{prop:tables}.
+
+\begin{enumerate}
+\item Sort the rows lexicographically and name them \(i=0,1,\ldots\),
+giving equal rows distinct names. For each row choose \(0\le x_i\le w_i\)
+flat vertices on \(S\), leaving \(w_i-x_i\) on \(T\). Discard a choice
+if there is no \(i\) with both \(r_i+x_i>0\) and \(v_i+w_i-x_i>0\).
+
+\item Write a cyclic word on each rim in its order of refined vertices.
+For colour \(i\) use the symbol \(2i\) at a flat vertex and \(2i+1\)
+at a tip. The multiplicities on the two rims are respectively
+\((x_i,r_i)\) and \((w_i-x_i,v_i)\). Generate words by appending one
+symbol of positive remaining multiplicity and decrementing its count.
+Keep the least representative among rotations and reversals starting
+at a tip, independently for each rim. This changes neither the named
+colours nor adjacency nor the division into whole sides.
+
+\item Each symbol starts one port, which ends at the next symbol, cyclically.
+Group the ports by the unordered pair of colours at their ends. In each
+group pair the first remaining port with each of the others in turn and
+recurse on the remainder. An odd group has no pairing. Combine all the
+group matchings. If there is no crossing pair, discard the matching
+whenever a mixed colour has \(\chi=1\).
+\end{enumerate}
+
+All choices have finite ranges. Every actual dissection would occur
+among the outputs, since its two words can be put in the chosen form
+by reindexing the ports, and the transported matching respects exactly
+the tested necessities. There is no requirement that a retained matching
+be geometrically realizable.
+
+\subsection{Forgetting the lengths of the individual ports}
+
+Build a multigraph on the \(m+n\) \emph{whole sides}. Assign a port
+to the side begun at the most recent tip, including its own initial
+symbol if that is a tip. Each matched pair gives one edge between the
+sides to which its ports belong. Give this edge the common positive
+length of the two full ports. At each vertex the incident weights sum
+to the entire side length, with a loop counted twice.
+
+\begin{proposition}\label{prop:star}
+There are no surviving matchings for the square and hexagon. For either
+triangle pair every surviving matching has an isolated star centred at
+a triangle side, of one of the three types in Figure~\ref{fig:stars}.
+Here parallel edges are merged for the purpose of specifying the star.
+\end{proposition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ source/.style={circle,draw=ink,fill=ink!8,thick,minimum size=7mm,inner sep=0pt},
+ target/.style={rectangle,draw=water,fill=water!8,thick,minimum size=7mm,inner sep=0pt}]
+ \draw[thick,ink] (0,0) -- (0,-1.28);
+ \draw[thick,ink] (3.25,-1.28) -- (4.1,0) -- (4.95,-1.28);
+ \draw[thick,ink] (7.35,-1.28) -- (8.2,0) -- (9.05,-1.28);
+ \foreach \x in {0,4.1,8.2} \node[source] at (\x,0) {\(L\)};
+ \foreach \x in {0,3.25,4.95,9.05} \node[target] at (\x,-1.28) {\(M\)};
+ \node[source] at (7.35,-1.28) {\(L\)};
+ \node at (0,-2.16) {\(L=M\)};
+ \node at (4.1,-2.16) {\(L=2M\)};
+ \node at (8.2,-2.16) {\(L=L+M\)};
+\end{tikzpicture}
+\caption{A circle is a whole triangle side of length \(L\), a box a
+whole target side of length \(M\). Each line represents one or more
+matched pairs. No other edges meet the displayed vertices.}
+\label{fig:stars}
+\end{figure}
+
+\begin{proof}
+For each matching form the neighbour sets \(N(j)\), retaining \(j\)
+itself in the case of a loop. Inspect the source sides \(i\) in word
+order. Require \(i\notin N(i)\) and \(N(j)=\{i\}\) for every \(j\in N(i)\).
+Count the source and target neighbours separately. Stop at the first
+such \(i\) with counts \((0,1),(0,2)\) or \((1,1)\).
+Table~\ref{tab:enumeration} gives the complete computation. The last
+three columns partition the matchings according to that first success.
+The function \code{obstruction} in \code{check.py} fails if the scan
+ever ends without a success.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+\((m,n)\)& Lists & Splits & Mixed & Words & Matchings & \(L=M\) & \(L=2M\) & \(L=L+M\)\\
+\midrule
+\((3,4)\)&9&60&52&7\,061&230&129&101&0\\
+\((3,6)\)&7&22&18&2\,408&125&74&17&34\\
+\((4,6)\)&6&25&17&14\,840&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\caption{Each split distributes the flat vertices. The Mixed column counts
+splits with a mixed colour. We count word pairs before matching
+and count matchings after the no-crossing test.}
+\label{tab:enumeration}
+\end{table}
+
+\begin{samepage}
+\paragraph{Example.}
+Take the four rows displayed after Proposition~\ref{prop:tables}
+and split by \(x=(0,1,1,0)\). One pair of words is
+\((7,2,4,7,7)\) and \((3,0,3,5,0,5,6)\). Number the ports from zero
+in the concatenation, closing the words separately. One matching is
+\[
+ (0,11),\ (1,7),\ (2,10),\ (3,4),\ (5,6),\ (8,9).
+\]
+Ports \(0,1,2\) fill the first triangle side. Their partners fill
+exactly the fourth and second square sides, with two ports on the
+fourth. Thus this matching would require \(L=2M\).
+\end{samepage}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+A dissection into fewer than four pieces would give a three-piece one.
+Equation~\eqref{eq:neg} and Proposition~\ref{prop:tables} force one of
+the three pairs in Table~\ref{tab:enumeration}. By
+Proposition~\ref{prop:star} the source is a triangle. In the isolated
+star the sum of the edge weights at its centre equals the sum at its
+leaves. The three possible equations are those in Figure~\ref{fig:stars}.
+
+For a square target, equal area gives \(\sqrt3 L^2/4=M^2\), so
+\((L/M)^4=16/3\) and \(1<L/M<2\). For a regular hexagon it gives
+\(\sqrt3 L^2/4=3\sqrt3 M^2/2\), so \(L/M=\sqrt6>2\).
+All three equations are impossible in either case.
+\end{proof}
+
+\formal{The kernel proof takes a different route through the final cases.
+It imposes more constraints from walks of the colours with \(\chi=1\)
+and from counts of crossing ports. It uses
+\mref{audit/Port46}{no_port_46} and \mref{audit/PhysicalMetric}{measured_triangle}
+with actual side lengths. The bridge is
+\mref{audit/PhysicalFinalBundle}{physical_finite_final}.
+The 355 matchings and the star test are a separate, reproducible proof
+of the terminal step in this paper. Their counts are not inputs to Lean.}
+
+\section{Formal verification and reproducibility}\label{sec:lean}
+
+The Lean theorem can be used from the
+\href{https://github.com/tara-sooo/Dissection-Problem/tree/cf2959992589371e05d13977f581a4cb5911076d/projects/regular-polygon-jordan/lean}{archived proof sources}
+as follows.
+\begin{verbatim}
+import RegularJordan.CoreJordanFour
+
+example : RegularJordan.CORE_J3 := RegularJordan.core_jordan_four
+#print axioms RegularJordan.core_jordan_four
+\end{verbatim}
+The file \mref{CoreCheck}{CoreCheck.lean} also applies the result with
+the quantifiers, the independent isometries, both covers and both
+disjointness conditions written out. The predicate
+\href{https://github.com/tara-sooo/Dissection-Problem/blob/cf2959992589371e05d13977f581a4cb5911076d/packages/curved-dudeney/CurvedDudeney/Statement.lean}{\code{IsJordanPiece}}
+uses a continuous injection of the unit circle and the bounded components
+of its complement. There is no finiteness hypothesis on intersections
+in this input. Lemma~\ref{lem:budget} is one place where finiteness
+enters the argument as a conclusion.
+
+The project pins Lean 4.32.2, Mathlib at \code{905b95818e} and the
+Jordan--Sch\"onflies development \cite{Begu} at \code{05a43d29cd}.
+For the polygonal result we port the sources of \cite{Ariga} at
+\code{757b4a18ee} from Lean 4.19.0. The port compiles 374 input modules
+as two separate modules and thirteen bundles, with the source map,
+licences and attribution in the accompanying repository. In particular
+the polygonal obstruction enters through a theorem in the same Lean
+environment. An explicit coordinate map transfers squared Euclidean
+distances, finite segment covers, interiors and the two exact covers
+to its statement.
+
+With Elan and Python 3.10 or later, run the following commands from the
+root of the repository. The first four lines rebuild and check the Lean
+development. The last line runs the separate computation of
+Table~\ref{tab:enumeration}.
+\begin{verbatim}
+cd projects/regular-polygon-jordan/lean
+lake exe cache get
+python3 tools/verify.py
+lake env python3 tools/audit_port.py
+python3 ../paper/check.py
+\end{verbatim}
+The only axioms reported for the main theorem are \code{propext},
+\code{Classical.choice} and \code{Quot.sound}.
+The proof of Theorem~\ref{th:main} in Lean is independent of the
+Python interpreter. The prose proof also uses several expository
+variants, including the sphere count in Lemma~\ref{lem:budget} and the
+spanning-tree argument in Lemma~\ref{lem:rankone}. The formal claim
+concerns the theorem with the hypotheses stated in Section~1.
+
+\paragraph{Research and writing.}
+tara-sooo initiated and directed this project. AI systems contributed
+to the mathematical arguments, developed and tested the Lean proofs,
+ported the polygonal dependency, and drafted this manuscript and its
+companion enumeration. The linked sources allow the statement, proof
+and computations to be inspected separately. No independent human
+refereeing is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Ariga}
+Kaito Ariga.
+\emph{A four-piece lower bound for dissections between noncongruent
+regular polygons}.
+\href{https://aixiv.online/abs/2612.04409}{aiXiv:2612.04409v1}, 2026.
+\href{https://github.com/kanicoro0/regular-polygon-dissection/tree/757b4a18eea87584707afe09edc34cd3d36325cd}{Manuscript and formalization, version 1.1.0}.
+
+\bibitem{Begu}
+\'Alvaro Begu\'e.
+\emph{The Jordan--Sch\"onflies theorem in Lean}.
+\href{https://github.com/alonamaloh/schoenflies-lean/tree/05a43d29cde026618777db3d4e4316204ccca237}{Lean formalization, revision \code{05a43d29cd}}.
+
+\bibitem{DKU}
+Erik D. Demaine, Tonan Kamata and Ryuhei Uehara.
+\emph{Dudeney's Dissection Is Optimal}.
+In \emph{17th Innovations in Theoretical Computer Science Conference},
+LIPIcs 362, Article 47, 2026.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2026.47}{doi:10.4230/LIPIcs.ITCS.2026.47}.
+
+\bibitem{KLP}
+Gergely Kiss, Zsolt L\'angi and Bal\'azs Pej\'o.
+\emph{Regular polygons with at least five sides cannot be cut into two
+pieces that form a rectangle}.
+\href{https://arxiv.org/abs/2612.28841}{arXiv:2612.28841}, 2026.
+
+\bibitem{Pejo}
+Bal\'azs Pej\'o.
+\emph{A linear lower bound for dissections of regular polygons into
+rectangles with curved cuts}.
+\href{https://hexagonmath.org/2612.03825v1}{Hexagon 2612.03825v1}, 2026.
+\href{https://github.com/pidzso/gf69}{Accompanying partial formalization}.
+
+\bibitem{Audit}
+tara-sooo.
+\emph{Core Round 02 --- Audited proof of CORE-J3, CORE-LOW and CORE-FILL}.
+\href{https://github.com/tara-sooo/math/blob/7c81e7f8259201c8be2b99eb5747b91df483d434/research/regular-polygon-dissection-core/ROUND-02-AUDITED-PROOF.md}{Research notes, 15 December 2026}.
+
+\bibitem{TS}
+\emph{Triangle--square dissection with reflections: a formal proof of the
+four-piece lower bound}.
+\href{https://github.com/kanicoro0/triangle-square-dissection/tree/manuscript-v1.0.5}{Manuscript v1.0.5}, 2026.
+\end{thebibliography}
+\end{document}

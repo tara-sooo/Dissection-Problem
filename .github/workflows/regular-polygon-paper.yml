@@ -1,0 +1,36 @@
+name: Regular polygon paper
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/regular-polygon-paper.yml'
+      - 'projects/regular-polygon-jordan/paper/**'
+      - 'projects/regular-polygon-jordan/lean/CurvedJ3/SmallLedgers.lean'
+  pull_request:
+    paths:
+      - '.github/workflows/regular-polygon-paper.yml'
+      - 'projects/regular-polygon-jordan/paper/**'
+      - 'projects/regular-polygon-jordan/lean/CurvedJ3/SmallLedgers.lean'
+permissions:
+  contents: read
+jobs:
+  manuscript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: projects/regular-polygon-jordan/paper
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Enumerate the last cases and compare all 22 multisets
+        run: make check
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-pictures texlive-fonts-recommended
+      - name: Typeset the paper and check references
+        run: |
+          make pdf > "$RUNNER_TEMP/paper.log" || { tail -n 55 "$RUNNER_TEMP/paper.log"; exit 1; }
+          tail -n 4 "$RUNNER_TEMP/paper.log"

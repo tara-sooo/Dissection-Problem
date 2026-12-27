@@ -1,0 +1,324 @@
+RegularJordan.core_jordan_four
+https://github.com/tara-sooo/Dissection-Problem/actions/runs/51967519954/job/160674615837
+Proof sources cf2959992589371e05d13977f581a4cb5911076d
+Completed 2026-12-26T15:43:16Z
+Status success
+
+Selected build output
+Build completed successfully (9266 jobs).
+
+Import and axiom check output (runner timestamps removed)
+Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Local sources in package: 451; reachable from selected targets: 424
+'RegularJordan.ActualSlots.Collar.weak_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.HLevel.one_boundary_of_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.actual_three_forces_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.four_outside_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.physical_finite_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.core_jordan_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.core_iff_ordered_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.local_charge_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.Route.motion_on_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.Route.on_closed_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.endpoint_is_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.record_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.exactly_one_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.Visit.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.Visit.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.Visit.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedJ3.RealStar.two_at_jordan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.from_dissection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.MiddleSlots.CutOwner.live_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.MiddleSlots.CutOwner.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.parts_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.unique_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.point_in_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.SlotMotion.finite_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.Band.at_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.Band.unique_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.survives_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.singular_path_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.charge_in_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.Flags.occurrences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.Flags.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.Flags.location' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Dynamics.Flags.level_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Rect.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Rect.exact_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Rect.exact_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.local_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Rect.component_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Rect.twice_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.local_charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.regular_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Rect.tip_location' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Rect.inside_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Cap.Circuit.complete_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.MaterialRoute.actual_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.Incidence.finite_or_even_on_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.HLevel.incidence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.OutsideContact.finite_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.OutsideContact.nonnegative_to_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Accounting.component_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Cap.regular_caps_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Cap.RegularCaps.starts_at_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedJ3.AuditActualTable.nonnegative_of_matching_table' depends on axioms: [propext, Quot.sound]
+'JordanDissection.PolygonalCoordinates.no_three_on_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.must_have_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.negative_of_actual_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.HLevel.local_ledger_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.HLevel.twice_chi_le_tips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Accounting.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.actual_table_of_weak_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.core_jordan_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularPolygonJordan.Physical.both_resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedJ3.CellLedger.sideSum_le_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedJ3.PolyReplace.exact_cover_of_dense_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedJ3.PolyReplace.synchronous_round_connector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ModuloAngles.weakInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.splitJordan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.Incidence.finite_or_even_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.EndpointAngles.weak_from_cut_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedJ3.GapTerminal.impossible_on_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.regular_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegularJordan.ActualSlots.Rect.component_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+JORDAN_AXIOMS_OK 71
+'PolygonDissection.Research.RowGraph.sign_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.sign_by_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.return_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.ReducedIncidence.surjective_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.ScalarDescent.kernel_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.Aligned.rot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.ProblemArea.triangle_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.ProblemArea.square_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.ProblemArea.placed_equal_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.LeafTransport.CornerTree.walk_unique_at_rank_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.AffineSectorTransport.box_eq_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.TargetSimpleSquare.simple_unit_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LineBoundaryTransport.horizontal_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LineBoundaryTransport.edge_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LineBoundaryTransport.horizontal_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LineBoundaryTransport.interval_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LineBoundaryTransport.line_interval_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LineBoundaryTransport.interior_edge_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.PolygonBoundaryConnected.right_endpoint_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.PolygonBoundaryConnected.edge_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.PolygonBoundaryConnected.chain_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.PolygonBoundaryConnected.boundary_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.PolygonBoundaryConnected.compact_interior_ne_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.TwoSegmentLocalSides.two_segments_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.SimplePolygonLocal.edgeSet_eq_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.SimplePolygonLocal.rotate_eq_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.SimplePolygonLocal.next_ne_self' depends on axioms: [propext, Quot.sound]
+'PolygonDissection.SimplePolygonLocal.next_next_ne_self' depends on axioms: [propext, Quot.sound]
+'PolygonDissection.SimplePolygonLocal.simple_boundary_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.SimplePolygonLocal.simple_boundary_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.SimplePolygonLocal.simple_polygon_regular_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.SimplePolygonLocal.simple_polygon_no_intrusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.SimplePolygonLocal.simple_polygon_intersection_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.SimplePolygonLocal.family_no_intrusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Noncrossing.small_segment_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Noncrossing.straight_box_excludes_both_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Noncrossing.normalized_transverse_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Noncrossing.no_transverse_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Noncrossing.simple_polygon_boundary_non_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.CommonEdgeOwners.exterior_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.CommonEdgeOwners.exactly_two_at_common_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.CommonEdgeOwners.withExterior_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.CommonStraightChart.raw_straight_at_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.CommonStraightChart.uniform_straight_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.CommonStraightChart.scalar_endpoints_straddle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.CommonStraightChart.horizontal_neighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.CommonStraightChart.raw_boundaries_common_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.CommonStraightChart.raw_boundaries_exactly_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.DissectionEdgeOwners.dissection_boundary_two_owners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.DissectionEdgeOwners.cell_midpoint_not_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.DissectionEdgeOwners.raw_vertex_union_avoidance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.DissectionEdgeOwners.raw_edge_cells_two_owners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.CornerOrientation.raw_face_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.CellBoundaryChain.real_eq_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.CellBoundaryChain.correction_at_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.TargetSimpleTriangle.simple_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorScope.normalized_cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorScope.minimal_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorScope.regular_shared_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorScope.polygonal_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorScope.simpleBoundary_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorScope.general_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorScope.segment_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorScope.finite_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.CellProjectedAreaReadout.first_stop_sum_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafTrueRunSegments.trueRun_nonreturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.CellBoundaryTrueReadout.flat_neighbors_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.CellBoundaryTrueReadout.read_shortFinish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.CellBoundaryTrueReadout.actual_flat_neighbors_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.CellBoundaryTrueReadout.interior_neighbors_have_ports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafAngleDemand.interior_triple_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafAngleDemand.retained_exterior_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafAngleDemand.ordinary_side_no_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafAngleDemand.ordinary_true_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafAngleDemand.keep_iff_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafAngleDemand.keep_of_exterior_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.true_eq_outer_add_flat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.one_flat_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.outer_zero_of_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.outer_zero_of_pointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.outer_zero_of_corner_alternation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.outer_zero_of_corner_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.true_sum_zero_of_corner_alternation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.true_sum_eq_flat_of_corner_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.exterior_intervalLast_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.true_sum_zero_of_old_corner_alternation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.true_sum_eq_flat_of_old_corner_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.keep_of_augmented_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafBoundaryRawReadout.keep_of_augmented_nonstop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafActualAngleBridge.actual_corner_angle_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafActualAngleBridge.demand_from_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafActualAngleBridge.degree_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafActualAngleBridge.degree_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafActualAngleBridge.tagged_mem_iff_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafActualAngleBridge.trueSectors_nonempty_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafRawPlacement.exists_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafRawPlacement.Raw.piece_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafRawPlacement.Raw.triangle_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafRawPlacement.Raw.square_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafRawPlacement.Raw.angles_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafProjectedArea.true_owner_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafProjectedArea.true_stop_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafProjectedArea.three_stop_sum_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafRawPair.exists_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafRawPlacement.Raw.old_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafRawPlacement.Raw.unique_owner_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafTrueEdgeSide.oriented_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafRawPlacement.Raw.one_interior_three_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafRawPlacement.Raw.old_iff_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafRawPlacement.Raw.augmented_nonstop_is_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafRawTargetProfile.triangle_corner_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafRawTargetProfile.square_corner_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafRawTargetProfile.triangle_exterior_sector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafRawTargetProfile.square_exterior_sector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafProjectedArea.triangle_stop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafProjectedArea.square_stop_wedge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafProjectedArea.triangle_exterior_sum_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafProjectedArea.triangle_projected_exterior_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafProjectedArea.impossible_of_face_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.LeafProjectedArea.rigid_face_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafDirectionalBoundary.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.LeafDirectionalBoundary.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.RegularHull.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.Research.RowGraph.RegularHull.no_three_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.RowGraph.RegularHull.no_three_of_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolygonDissection.Research.RowGraph.regular_polygon_four_of_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+POLYGONAL_E_AXIOMS_OK 126

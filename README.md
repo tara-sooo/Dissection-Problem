@@ -1,17 +1,23 @@
 # Dissection problems · 裁ち合わせ問題
 
-Research papers, mathematical expositions and machine-checked proofs of plane dissection results by [tara-sooo](https://github.com/tara-sooo).
+A collection of papers, expositions and machine-checked proofs on cutting and rearranging plane figures, maintained by [tara-sooo](https://github.com/tara-sooo).
 
-Each result has a separate directory under `projects/`. Shared Lean libraries live in `packages/`. The toolchain and dependency lock belong to each project, so that future results can use different versions of Lean.
+図形の裁ち合わせ問題に関する研究を、成果ごとに掲載します。各プロジェクトから論文、日本語解説、証明と検証手順をたどれます。
 
-研究ごとに論文・日本語解説・形式証明をまとめ、複数の研究で共用する補題は独立したパッケージとして管理します。
+## Research projects · 研究一覧
 
-## Results
-
-| Problem | Model | Result | Proof |
+| Project | Result | Read | Verify |
 | --- | --- | --- | --- |
-| [Regular polygons](projects/regular-polygon-jordan/) | Closed Jordan pieces, independent isometries | At least four pieces for equal area and different side counts | [Lean 4](projects/regular-polygon-jordan/lean/RegularJordan/CoreJordanFour.lean) |
+| [Regular polygons and Jordan pieces](projects/regular-polygon-jordan/) | At least four pieces for all equal-area regular polygons with different side counts, allowing curved cuts and independent reflections | [Paper](projects/regular-polygon-jordan/paper/regular-polygon-jordan.pdf) · [日本語解説](projects/regular-polygon-jordan/README.ja.md) | [Lean theorem](projects/regular-polygon-jordan/lean/RegularJordan/CoreJordanFour.lean) · [Checks](projects/regular-polygon-jordan/verification/) |
 
-## Libraries
+## Shared mathematics · 共通ライブラリ
 
-[CurvedDudeney](packages/curved-dudeney/) provides definitions and lemmas on planar Jordan pieces, incidence and dissection geometry.
+[CurvedDudeney](packages/curved-dudeney/) contains the Euclidean plane and Jordan piece definitions, disk topology and incidence lemmas used to study dissections with curved boundaries.
+
+## Repository layout
+
+Each result has its own directory under [projects/](projects/). Start with the project README for the theorem, model, references and reproduction steps. A project can provide a `paper/` directory for the manuscript and its computations, a `lean/` package for the formal proof, `README.ja.md` for Japanese readers and `verification/` for records of specific checks.
+
+Place reusable libraries under [packages/](packages/). Keep toolchain versions, lockfiles and citations with the project or package that uses them. Checks in [.github/workflows/](.github/workflows/) are scoped to the projects they concern. Adding a paper does not require changing a repository-wide Lean version or rebuilding unrelated projects.
+
+Third-party source code and documents retain the terms recorded with each project. See the [source and attribution guide](projects/regular-polygon-jordan/verification/README.md#sources-and-attribution) for the regular polygon result.
