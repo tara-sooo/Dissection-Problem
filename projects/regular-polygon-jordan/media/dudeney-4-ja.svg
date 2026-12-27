@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">3片以下でできる？</title>
+  <desc id="desc">左の正三角形を青・朱・黄・緑の4片に切り分け、各片を回転・移動して右の正方形に組み直した図。左右の同じ色は同じ形と大きさ。</desc>
+  <rect width="1920" height="1080" fill="white"/>
+  <g stroke="#122842" stroke-width="6.5" stroke-linejoin="round">
+    <polygon id="triangle-1" fill="#517CF4" points="565,803 151,803 358,444.465483 625.284752,497.148559"/>
+    <polygon id="triangle-2" fill="#FF7450" points="625.284752,497.148559 358,444.465483 565,85.930966 670.366153,268.430497"/>
+    <polygon id="triangle-3" fill="#FFD448" points="670.366153,268.430497 877.366153,626.965014 610.081402,574.281937"/>
+    <polygon id="triangle-4" fill="#1AB89E" points="979,803 565,803 610.081402,574.281937 877.366153,626.965014"/>
+    <polygon id="square-1" fill="#517CF4" points="1768.854641,524.308713 1362.669656,604.369677 1496.427321,212.572679 1768.854641,212.572679"/>
+    <polygon id="square-2" fill="#FF7450" points="1224,212.572679 1496.427321,212.572679 1362.669656,604.369677 1224,445.691287"/>
+    <polygon id="square-3" fill="#FFD448" points="1224,445.691287 1496.427321,757.427321 1224,757.427321"/>
+    <polygon id="square-4" fill="#1AB89E" points="1362.669656,604.369677 1768.854641,524.308713 1768.854641,757.427321 1496.427321,757.427321"/>
+  </g>
+  <path d="M940 485 h 144 m -36 -36 l36 36 -36 36" stroke="#122842" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text text-anchor="middle" x="968" y="979" font-size="109" letter-spacing="3" font-weight="700" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Sans, Yu Gothic, Meiryo, sans-serif" fill="#122842"><tspan font-size="119">3</tspan>片以下でできる？</text>
+</svg>
